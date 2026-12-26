@@ -11,6 +11,14 @@ import ParentPortal from './pages/ParentPortal';
 import { API_BASE } from './utils/api';
 import './App.css';
 
+const emptyRegForm = {
+  username: '',
+  email: '',
+  password: '',
+  student_id: '',
+  parent_code: '',
+};
+
 function App() {
   const [role, setRole] = useState(() => localStorage.getItem('user_role'));
   const [isRegisterMode, setIsRegisterMode] = useState(false);
@@ -21,12 +29,7 @@ function App() {
   const [authMessage, setAuthMessage] = useState({ type: '', text: '' });
 
   // Parent Registration State
-  const [regForm, setRegForm] = useState({
-    username: '',
-    email: '',
-    password: '',
-    student_id: '',
-  });
+  const [regForm, setRegForm] = useState(emptyRegForm);
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -44,6 +47,7 @@ function App() {
         localStorage.setItem('access_token', data.access);
         localStorage.setItem('refresh_token', data.refresh);
         localStorage.setItem('user_role', data.role);
+        setPassword('');
         setRole(data.role);
       } else {
         setAuthMessage({ type: 'error', text: data.detail || 'Invalid credentials' });
@@ -61,13 +65,17 @@ function App() {
       const res = await fetch(`${API_BASE}/auth/register-parent/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(regForm),
+        body: JSON.stringify({
+          ...regForm,
+          student_id: regForm.student_id.trim(),
+          parent_code: regForm.parent_code.trim().toUpperCase(),
+        }),
       });
       const data = await res.json();
 
       if (res.ok) {
         setAuthMessage({ type: 'success', text: data.message });
-        setRegForm({ username: '', email: '', password: '', student_id: '' });
+        setRegForm(emptyRegForm);
         setIsRegisterMode(false);
       } else {
         const firstError = Object.values(data).flat()[0] || 'Registration failed';
@@ -102,7 +110,7 @@ function App() {
           )}
 
           {!isRegisterMode ? (
-            <form onSubmit={handleLogin} className="modal-form">
+            <form key="login" onSubmit={handleLogin} className="modal-form">
               <label>
                 Username
                 <input type="text" required value={username} onChange={(e) => setUsername(e.target.value)} />
@@ -116,7 +124,7 @@ function App() {
               </button>
             </form>
           ) : (
-            <form onSubmit={handleParentRegister} className="modal-form">
+            <form key="register" onSubmit={handleParentRegister} className="modal-form">
               <label>
                 Child's Student ID
                 <input
@@ -125,6 +133,17 @@ function App() {
                   placeholder="e.g. STU-1051"
                   value={regForm.student_id}
                   onChange={(e) => setRegForm({ ...regForm, student_id: e.target.value })}
+                />
+              </label>
+              <label>
+                Parent Code (from the school)
+                <input
+                  type="text"
+                  required
+                  maxLength={12}
+                  placeholder="8-character code"
+                  value={regForm.parent_code}
+                  onChange={(e) => setRegForm({ ...regForm, parent_code: e.target.value.toUpperCase() })}
                 />
               </label>
               <label>
