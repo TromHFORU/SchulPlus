@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --ink: #231f55;
+  --violet: #5b45e0;
+  --violet-dark: #4330bd;
+  --sun: #ffb224;
+  --teal: #0fb5a2;
+  --coral: #ff5d73;
+  --bg: #f3f2ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.app-layout { display: flex; min-height: 100vh; background: var(--bg); }
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #35288f, var(--ink));
+  color: #fff;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.logo { font-size: 1.6rem; font-weight: 800; padding-left: 0.75rem; color: var(--sun); }
+
+.sidebar nav { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #dcd8ff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; transform: translateX(4px); }
+.sidebar nav a.active { background: var(--sun); color: var(--ink); }
+
+.main-content { flex: 1; min-width: 0; padding: 2rem; }
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 15% 20%, var(--coral), transparent 40%),
+    radial-gradient(circle at 85% 80%, var(--teal), transparent 45%),
+    var(--violet);
+}
+
+.login-card {
+  background: #fff;
+  padding: 2.25rem;
+  border-radius: 24px;
+  border-top: 8px solid var(--sun);
+  box-shadow: 0 20px 45px rgba(35, 31, 85, 0.3);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.login-card .logo { color: var(--violet); }
+
+.role-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
+.role-buttons button { width: 100%; justify-content: center; }
+
+.role-badge {
+  display: inline-block;
+  margin: 0.35rem 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #b9b2f5;
+}
+
+.sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.role-switcher {
+  padding: 0.55rem;
+  border-radius: 10px;
+  background: #3b3390;
+  color: #fff;
+  border: 1px solid #6a61c4;
+  font-size: 0.85rem;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid #6a61c4;
+  color: #dcd8ff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.logout-btn:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+
+/* Phones: sidebar moves to the top */
+@media (max-width: 760px) {
+  .app-layout { flex-direction: column; }
+  .sidebar { width: 100%; gap: 1rem; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar nav a:hover { transform: none; }
+  .main-content { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

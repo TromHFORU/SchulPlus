@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #231f55;
+  background: #f3f2ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
